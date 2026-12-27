@@ -1,0 +1,50 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.venv/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Private uploads
+uploads/
+
+# Large datasets
+dataset/
+dataset_split/
+v3_dataset/
+v3_dataset_split/
+external_test/
+
+# Trained models
+*.h5
+*.hdf5
+*.keras
+*.pth
+*.pt
+*.pkl
+*.joblib
+
+# System files
+.DS_Store
+Thumbs.db
+# Private keys and secrets
+*.pem
+*.key
+.env
+
+# Sensitive images
+login-error.png
+dr_model/*.jpg
+# Model evaluation results
+dr_model/*.json
+dr_model/*.csv

@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.art{background:linear-gradient(135deg,#eaf3ff,#edfaf7);border-right:1px solid #d3e4ff;padding:40px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;color:var(--blue)}
+.brand svg{width:36px;height:36px}.brand b{font-size:19px;color:var(--ink)}
+.art h2{margin:0 0 10px;font-size:44px;line-height:1.1;letter-spacing:-.035em}
+.art h2 span{color:#0e9f8a}
+.art p{margin:0;color:var(--mute);font-size:17px}
+.disc{width:240px;height:240px;border-radius:50%;background:#fbfdff;display:grid;place-items:center;box-shadow:0 16px 48px rgba(40,120,248,.16);margin:0 auto}
+.disc svg{width:96px;height:96px;stroke:#5b3fb0;stroke-width:2}
+.form{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.box{width:100%;max-width:420px}
+.box h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+.sub{margin:0 0 24px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:13px;margin:16px 0 6px;color:#304a77}
+.in{position:relative}
+.in>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8fa3c9;width:18px;height:18px}
+input{width:100%;padding:13px 14px 13px 44px;border:1px solid #d6e1f4;border-radius:12px;background:#fff;outline:none;font-size:15px}
+input:focus{border-color:#76a8ff;box-shadow:0 0 0 3px rgba(40,120,248,.12)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:38px;height:38px;border-radius:10px;cursor:pointer;color:#8fa3c9;display:grid;place-items:center}
+.eye:hover{background:#f0f5ff;color:var(--blue)}
+.eye svg{width:18px;height:18px}
+input.has-eye{padding-right:48px}
+.btn{width:100%;margin-top:22px;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px;cursor:pointer}
+.btn:hover{background:#1768e9}.btn:disabled{opacity:.55;cursor:not-allowed}
+#message{min-height:22px;margin:14px 0 0;text-align:center;font-weight:600}
+#message.err{color:#b3283d}#message.ok{color:#0c7a5f}#message.info{color:var(--mute)}
+.alt{text-align:center;margin-top:12px;color:var(--mute)}
+.alt a{color:var(--blue);font-weight:700}.alt a:hover{text-decoration:underline}
+.meter{display:flex;gap:6px;margin-top:8px}
+.meter i{flex:1;height:5px;border-radius:99px;background:#e8effb;transition:background .2s}
+.hint{font-size:12px;color:var(--mute);margin-top:6px;min-height:16px}
+.home{position:fixed;top:20px;right:24px;color:var(--mute);font-weight:600;display:none}
+.lang{position:relative;display:flex;align-items:center}
+.lang.fix{position:fixed;top:18px;right:24px;z-index:20}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:900px){
+.wrap{grid-template-columns:1fr}
+.art{padding:22px 24px;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid #d3e4ff}
+.art>div:not(:first-child){display:none}
+.form{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<div class="lang fix"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+<div class="wrap">
+  <aside class="art">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><b>Diabetes AI Care</b></a>
+    <div class="disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg></div>
+    <div><h2>Better health,<br><span>smarter care.</span></h2><p>Track, screen and stay on top of your diabetes.</p></div>
+  </aside>
+  <main class="form">
+    <div class="box">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to your account.</p>
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <div class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input type="email" id="email" placeholder="you@example.com" autocomplete="email" required></div>
+
+      <label for="password">Password</label>
+      <div class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" id="password" class="has-eye" placeholder="Your password" autocomplete="current-password" required><button type="button" class="eye" data-for="password" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+
+        <button type="submit" class="btn" id="loginButton">Log in</button>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+      <p class="alt">New here? <a href="/register">Create account</a></p>
+    </div>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="Log in";
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Log in":['लॉग इन करें','ಲಾಗ್ ಇನ್ ಮಾಡಿ','உள்நுழைக','లాగిన్ చేయండి','ലോഗിൻ ചെയ്യുക'],
+"Create account":['खाता बनाएं','ಖಾತೆ ರಚಿಸಿ','கணக்கை உருவாக்கு','ఖాతా సృష్టించండి','അക്കൗണ്ട് സൃഷ്ടിക്കുക'],
+"Better health,":['बेहतर स्वास्थ्य,','ಉತ್ತಮ ಆರೋಗ್ಯ,','சிறந்த ஆரோக்கியம்,','మెరుగైన ఆరోగ్యం,','മെച്ചപ്പെട്ട ആരോഗ്യം,'],
+"smarter care.":['स्मार्ट देखभाल।','ಸ್ಮಾರ್ಟ್ ಆರೈಕೆ.','புத்திசாலித்தனமான பராமரிப்பு.','స్మార్ట్ సంరక్షణ.','സ്മാർട്ട് പരിചരണം.'],
+"Welcome back":['वापसी पर स्वागत है','ಮರಳಿ ಸ್ವಾಗತ','மீண்டும் வருக','తిరిగి స్వాగతం','തിരികെ സ്വാഗതം'],
+"Log in to your account.":['अपने खाते में लॉग इन करें।','ನಿಮ್ಮ ಖಾತೆಗೆ ಲಾಗ್ ಇನ್ ಮಾಡಿ.','உங்கள் கணக்கில் உள்நுழையுங்கள்.','మీ ఖాతాలో లాగిన్ చేయండి.','നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ലോഗിൻ ചെയ്യുക.'],
+"Track, screen and stay on top of your diabetes.":['अपने मधुमेह को ट्रैक करें, जांच करें और नियंत्रण में रखें।','ನಿಮ್ಮ ಮಧುಮೇಹವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ, ತಪಾಸಣೆ ಮಾಡಿ ಮತ್ತು ನಿಯಂತ್ರಣದಲ್ಲಿಡಿ.','உங்கள் நீரிழிவைக் கண்காணித்து, பரிசோதித்து, கட்டுக்குள் வைத்திருங்கள்.','మీ మధుమేహాన్ని ట్రాక్ చేయండి, పరీక్షించుకోండి, అదుపులో ఉంచుకోండి.','നിങ്ങളുടെ പ്രമേഹം ട്രാക്ക് ചെയ്യുക, പരിശോധിക്കുക, നിയന്ത്രണത്തിൽ നിർത്തുക.'],
+"Email":['ईमेल','ಇಮೇಲ್','மின்னஞ்சல்','ఇమెయిల్','ഇമെയിൽ'],
+"Password":['पासवर्ड','ಪಾಸ್‌ವರ್ಡ್','கடவுச்சொல்','పాస్‌వర్డ్','പാസ്‌വേഡ്'],
+"Your password":['आपका पासवर्ड','ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್','உங்கள் கடவுச்சொல்','మీ పాస్‌వర్డ్','നിങ്ങളുടെ പാസ്‌വേഡ്'],
+"Show password":['पासवर्ड दिखाएं','ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ','கடவுச்சொல்லைக் காட்டு','పాస్‌వర్డ్ చూపించు','പാസ്‌വേഡ് കാണിക്കുക'],
+"Hide password":['पासवर्ड छिपाएं','ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ','கடவுச்சொல்லை மறை','పాస్‌వర్డ్ దాచు','പാസ്‌വേഡ് മറയ്ക്കുക'],
+"Logging in…":['लॉग इन हो रहा है…','ಲಾಗ್ ಇನ್ ಆಗುತ್ತಿದೆ…','உள்நுழைகிறது…','లాగిన్ అవుతోంది…','ലോഗിൻ ചെയ്യുന്നു…'],
+"Checking your details…":['आपका विवरण जांचा जा रहा है…','ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…','உங்கள் விவரங்களைச் சரிபார்க்கிறது…','మీ వివరాలను తనిఖీ చేస్తోంది…','നിങ്ങളുടെ വിവരങ്ങൾ പരിശോധിക്കുന്നു…'],
+"Please enter email and password.":['कृपया ईमेल और पासवर्ड दर्ज करें।','ದಯವಿಟ್ಟು ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.','தயவுசெய்து மின்னஞ்சல் மற்றும் கடவுச்சொல்லை உள்ளிடுங்கள்.','దయచేసి ఇమెయిల్ మరియు పాస్‌వర్డ్ నమోదు చేయండి.','ദയവായി ഇമെയിലും പാസ്‌വേഡും നൽകുക.'],
+"Login worked, but user information was not returned.":['लॉग इन सफल रहा, लेकिन उपयोगकर्ता की जानकारी नहीं मिली।','ಲಾಗ್ ಇನ್ ಯಶಸ್ವಿಯಾಯಿತು, ಆದರೆ ಬಳಕೆದಾರರ ಮಾಹಿತಿ ಬರಲಿಲ್ಲ.','உள்நுழைவு வெற்றி, ஆனால் பயனர் தகவல் வரவில்லை.','లాగిన్ విజయవంతమైంది, కానీ వినియోగదారు సమాచారం రాలేదు.','ലോഗിൻ വിജയിച്ചു, പക്ഷേ ഉപയോക്തൃ വിവരങ്ങൾ ലഭിച്ചില്ല.'],
+"Login successful!":['लॉग इन सफल!','ಲಾಗ್ ಇನ್ ಯಶಸ್ವಿ!','உள்நுழைவு வெற்றி!','లాగిన్ విజయవంతం!','ലോഗിൻ വിജയിച്ചു!'],
+"Invalid email or password.":['ईमेल या पासवर्ड गलत है।','ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ.','மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது.','ఇమెయిల్ లేదా పాస్‌వర్డ్ తప్పు.','ഇമെയിലോ പാസ്‌വേഡോ തെറ്റാണ്.'],
+"Cannot connect to the server. Please make sure FastAPI is running.":['सर्वर से कनेक्ट नहीं हो पा रहा। कृपया सुनिश्चित करें कि FastAPI चल रहा है।','ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. FastAPI ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ.','சர்வருடன் இணைக்க முடியவில்லை. FastAPI இயங்குகிறதா என்பதை உறுதிசெய்யுங்கள்.','సర్వర్‌కు కనెక్ట్ కాలేకపోతున్నాం. FastAPI నడుస్తోందని నిర్ధారించుకోండి.','സെർവറുമായി ബന്ധിപ്പിക്കാൻ കഴിയുന്നില്ല. FastAPI പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക.'],
+"New here?":['यहां नए हैं?','ಇಲ್ಲಿ ಹೊಸಬರೇ?','புதியவரா?','ఇక్కడ కొత్తవారా?','പുതിയതാണോ?']
+};
+const R=[];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select[data-lang]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title","alt"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sels=document.querySelectorAll("select[data-lang]");
+sels.forEach(s=>{s.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");s.value=lang;s.onchange=()=>{lang=s.value;localStorage.setItem("lang",lang);sels.forEach(x=>x.value=lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()}});
+document.documentElement.lang=lang;
+/* =================== END LANGUAGE =================== */
+
+// Called when the user picks another language: keep the eye buttons' labels in the right state
+function onLang(){document.querySelectorAll(".eye").forEach(b=>{const i=document.getElementById(b.dataset.for);b.setAttribute("aria-label",tr(i.type==="password"?"Show password":"Hide password"))})}
+
+document.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{
+  const i=document.getElementById(b.dataset.for),show=i.type==="password";
+  i.type=show?"text":"password";b.setAttribute("aria-label",tr(show?"Hide password":"Show password"));
+});
+const msg=document.getElementById("message");
+function say(t,c){msg.textContent=t;msg.className=c||""}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
+  const b=document.getElementById("loginButton");
+  if(!email||!password){say("Please enter email and password.","err");return}
+  b.disabled=true;b.textContent="Logging in…";say("Checking your details…","info");
+  try{
+    const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,password})});
+    let d={};try{d=JSON.parse(await r.text())}catch(err){console.error("Server did not return JSON:",err)}
+    if(r.ok){
+      if(!d.user_id){say("Login worked, but user information was not returned.","err");b.disabled=false;b.textContent="Log in";return}
+      // Save the logged-in user (same keys as before)
+      localStorage.setItem("user_id",d.user_id);
+      localStorage.setItem("user_name",d.name||"");
+      say("Login successful!","ok");
+      setTimeout(()=>location.href="/",500);return;
+    }
+    const m=typeof d.detail==="string"&&d.detail.trim()?d.detail:"Invalid email or password.";
+    say(m,"err");
+  }catch(err){
+    console.error("Login connection error:",err);
+    say("Cannot connect to the server. Please make sure FastAPI is running.","err");
+  }
+  b.disabled=false;b.textContent="Log in";
+});
+</script>
+</body>
+</html>
+
+
