@@ -18,22 +18,6 @@ __pycache__/
 # Private uploads
 uploads/
 
-# Large datasets
-dataset/
-dataset_split/
-v3_dataset/
-v3_dataset_split/
-external_test/
-
-# Trained models
-*.h5
-*.hdf5
-*.keras
-*.pth
-*.pt
-*.pkl
-*.joblib
-
 # System files
 .DS_Store
 Thumbs.db
